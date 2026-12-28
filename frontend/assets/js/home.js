@@ -90,6 +90,12 @@
     var subtitle = window.Layout.txt('hero', 'subtitle', '');
     var description = window.Layout.txt('hero', 'description', '');
     if (!title) { box.appendChild(ui.fallback(null, '首页内容')); return; }
+    var heading = title === '顺德分布式科技艺术有限公司'
+      ? el('h1', {}, [
+          el('span', { class: 'studio-title-line', text: '顺德分布式科技' }),
+          el('span', { class: 'studio-title-line', text: '艺术有限公司' })
+        ])
+      : el('h1', { text: title });
     var visual = el('div', { class: 'studio-hero-visual' }, [
       ui.img(window.Layout.image('hero', 'background_image', ''), '', 1200, 800, 'studio-hero-image'),
       el('div', { class: 'studio-hero-caption' }, [
@@ -99,7 +105,7 @@
     ]);
     var copy = el('div', { class: 'studio-hero-copy' }, [
       el('p', { class: 'studio-kicker', text: window.Layout.txt('hero', 'eyebrow', 'SHUNDE · DIGITAL STUDIO') }),
-      el('h1', { text: title }),
+      heading,
       subtitle ? el('h2', { text: subtitle }) : null,
       description ? el('p', { class: 'studio-hero-description pre-wrap', text: description }) : null,
       el('div', { class: 'studio-actions' }, [
@@ -285,7 +291,10 @@
           return (url && url !== '#') || shop.qrcodeImage;
         });
         items.forEach(function (shop) { grid.appendChild(ui.shopCard(shop, { showPlatform: true })); });
-        if (!items.length) grid.appendChild(ui.empty(null, '店铺入口待补充'));
+        if (!items.length) grid.appendChild(el('a', {
+          href: '/contact.html', class: 'studio-secondary',
+          text: window.Layout.txt('hero', 'secondary_button_text', '立即咨询') + ' →'
+        }));
       })
       .catch(function (err) {
         console.warn('[sdtech] shop-links 加载失败：', err && err.message);

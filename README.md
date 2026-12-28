@@ -14,6 +14,7 @@ nginx/                     HTTP、HTTPS 和反代配置
 sql/01-schema.sql          数据库结构
 sql/02-data.sql            初始数据
 sql/03-content-upgrade.sql  内容升级脚本
+sql/04-visual-refinement.sql 封面与二维码清理
 docker-compose.yml         HTTP 部署
 docker-compose.tls.yml     HTTPS 覆盖配置
 ~~~
@@ -38,6 +39,7 @@ curl http://127.0.0.1/api/public/health
 umask 077
 docker exec sdtech-mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --default-character-set=utf8mb4 sdtech' > sdtech-backup.sql
 docker exec -i sdtech-mysql sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --default-character-set=utf8mb4 sdtech' < sql/03-content-upgrade.sql
+docker exec -i sdtech-mysql sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --default-character-set=utf8mb4 sdtech' < sql/04-visual-refinement.sql
 docker compose up -d --build
 ~~~
 
@@ -77,12 +79,13 @@ crontab -l
 
 ## 本地开发
 
-准备 JDK 17、Maven、MySQL 8。创建 utf8mb4 数据库，依次导入 sql/01-schema.sql、sql/02-data.sql、sql/03-content-upgrade.sql。数据库名使用 sdtech，SQL 客户端使用 UTF-8。
+准备 JDK 17、Maven、MySQL 8。创建 utf8mb4 数据库，按文件名顺序导入 sql 目录中的脚本。数据库名使用 sdtech，SQL 客户端使用 UTF-8。
 
 ~~~bash
 mysql -u root -p --default-character-set=utf8mb4 < sql/01-schema.sql
 mysql -u root -p --default-character-set=utf8mb4 < sql/02-data.sql
 mysql -u root -p --default-character-set=utf8mb4 < sql/03-content-upgrade.sql
+mysql -u root -p --default-character-set=utf8mb4 < sql/04-visual-refinement.sql
 ~~~
 
 设置 SPRING_DATASOURCE_URL、SPRING_DATASOURCE_USERNAME、SPRING_DATASOURCE_PASSWORD、ADMIN_USERNAME、ADMIN_PASSWORD，并将 UPLOAD_DIR 设为本机可写目录。启动后端
