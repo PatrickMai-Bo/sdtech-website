@@ -64,6 +64,17 @@ cd /home/ubuntu/sdtech && docker run --rm -v "$PWD/acme:/var/www/acme" -v "$PWD/
 
 检查续期可使用 Certbot 的 renew --dry-run。证书和 ACME 目录仅供本项目使用。
 
+### 已部署服务器的续期方式
+
+当前服务器使用独立的 acme.sh 客户端，安装在 /home/ubuntu/sdtech-acme-client。证书部署在项目内的 letsencrypt/live/patrickmai.cn。客户端通过 HTTP webroot 验证 patrickmai.cn 和 www.patrickmai.cn，续期时自动复制证书并重载本项目的 Nginx。
+
+~~~bash
+sh /home/ubuntu/sdtech-acme-client/acme.sh --cron --home /home/ubuntu/sdtech-acme-client
+crontab -l
+~~~
+
+当前用户的定时任务每天 03:17 检查续期。迁移服务器时需单独安全备份客户端目录与证书，重新配置续期任务。切勿将私钥提交到仓库。
+
 ## 本地开发
 
 准备 JDK 17、Maven、MySQL 8。创建 utf8mb4 数据库，依次导入 sql/01-schema.sql、sql/02-data.sql、sql/03-content-upgrade.sql。数据库名使用 sdtech，SQL 客户端使用 UTF-8。
