@@ -86,6 +86,9 @@ mysql -u root -p --default-character-set=utf8mb4 < sql/01-schema.sql
 mysql -u root -p --default-character-set=utf8mb4 < sql/02-data.sql
 mysql -u root -p --default-character-set=utf8mb4 < sql/03-content-upgrade.sql
 mysql -u root -p --default-character-set=utf8mb4 < sql/04-visual-refinement.sql
+mysql -u root -p --default-character-set=utf8mb4 < sql/05-case-classification-and-contact.sql
+mysql -u root -p --default-character-set=utf8mb4 < sql/06-case-studies.sql
+mysql -u root -p --default-character-set=utf8mb4 < sql/07-case-order.sql
 ~~~
 
 设置 SPRING_DATASOURCE_URL、SPRING_DATASOURCE_USERNAME、SPRING_DATASOURCE_PASSWORD、ADMIN_USERNAME、ADMIN_PASSWORD，并将 UPLOAD_DIR 设为本机可写目录。启动后端
@@ -100,7 +103,9 @@ mvn -f backend/pom.xml spring-boot:run
 
 登录后台后，在首页内容中修改全站文字、主视觉图片、导航、FAQ 和联系方式。业务管理可修改封面、简介、细分服务和交付物。案例管理可上传封面与多张图片，填写制作方式、交付成果并分类。报价管理按项目调整参考价格。店铺管理统一维护微信二维码及闲鱼、淘宝、拼多多链接。留言管理可查看并标记已读。
 
-演示案例及封面为原创模拟内容，正式接单前请替换为获得授权的真实作品。上传图片最大 5 MB。微信号、电话、店铺链接和备案号需由管理员填写。不要使用无授权素材、虚假资质或未经授权的数据采集服务。
+案例管理中的细分服务决定业务页显示的案例。海报、产品图、抠图等分别归类。系统提供 200 个原创示意案例和 20 个开源技术参考条目，开源项目的代码与许可见条目中的仓库链接。示意封面由本项目制作，正式接单前可替换为获得授权的真实作品。上传图片最大 5 MB。微信二维码在首页内容的联系方式中统一维护，微信入口自动读取。电话、店铺链接和备案号也可在后台维护。不要使用无授权素材、虚假资质或未经授权的数据采集服务。
+
+已有数据库升级时，先备份数据库与上传卷，再依次执行 05、06、07 脚本，随后部署新版本应用和前端。脚本不会覆盖已有 FAQ 或同名细分案例。原创示意图与 SQL 可通过 `python tools/generate_case_studies.py` 重新生成。
 
 ## 报价与参考
 

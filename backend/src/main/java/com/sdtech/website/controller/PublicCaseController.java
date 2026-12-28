@@ -32,8 +32,9 @@ public class PublicCaseController {
     public Result<PageVO<CaseVO>> page(@RequestParam(value = "category", required = false) String category,
                                        @RequestParam(value = "page", defaultValue = "1") long page,
                                        @RequestParam(value = "size", defaultValue = "9") long size,
-                                       @RequestParam(value = "keyword", required = false) String keyword) {
-        return Result.ok(caseService.pagePublic(category, page, size, keyword));
+                                       @RequestParam(value = "keyword", required = false) String keyword,
+                                       @RequestParam(value = "service", required = false) String service) {
+        return Result.ok(caseService.pagePublic(category, page, size, keyword, service));
     }
 
     /** 精选案例。 */

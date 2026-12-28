@@ -20,6 +20,10 @@ public class CaseSaveReq {
     @Size(max = 32, message = "分类长度不能超过 32")
     private String category;
 
+    /** 细分业务标识。 */
+    @Size(max = 64)
+    private String serviceSlug;
+
     /** 封面图 URL。 */
     @Size(max = 512, message = "封面地址长度不能超过 512")
     private String coverImage;
@@ -55,6 +59,15 @@ public class CaseSaveReq {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+
+    public String getServiceSlug() {
+        return serviceSlug;
+    }
+
+    public void setServiceSlug(String serviceSlug) {
+        this.serviceSlug = serviceSlug;
     }
 
     public String getCategory() {

@@ -14,7 +14,7 @@ import java.util.List;
 public interface CaseService {
 
     /** 前台案例分页。 */
-    PageVO<CaseVO> pagePublic(String category, long page, long size, String keyword);
+    PageVO<CaseVO> pagePublic(String category, long page, long size, String keyword, String service);
 
     /** 精选案例。 */
     List<CaseVO> featured(int limit);

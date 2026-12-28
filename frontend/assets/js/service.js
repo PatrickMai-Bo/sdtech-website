@@ -26,16 +26,19 @@
   }
 
   var SLUG = currentSlug();
-  var ITEM_ANCHORS = {
-    '旧官网改造': 'web-redesign',
-    '新官网设计': 'web-new',
-    '微信小程序开发': 'web-miniapp',
-    'Web 应用开发': 'web-app',
-    '海报设计': 'design-poster',
-    '产品图设计': 'design-product',
-    '宣传片剪辑': 'video-edit',
-    'PPT 定制': 'office-doc'
-  };
+  function serviceForTitle(title) {
+    return (window.SDServices || []).filter(function (row) {
+      return row[1] === title && row[2] === SLUG;
+    })[0];
+  }
+
+  function currentService() {
+    var hash = window.location.hash.slice(1);
+    var row = (window.SDServices || []).filter(function (item) {
+      return item[2] === SLUG && (item[0] === hash || item[3] === hash);
+    })[0];
+    return row ? row[0] : '';
+  }
 
   function host(id) {
     var node = document.getElementById(id);
@@ -91,7 +94,12 @@
     if (!ok) { box.appendChild(ui.fallback(null, '细分服务')); return; }
     var grid = el('div', { class: 'grid gap-6 md:grid-cols-2' });
     (items || []).forEach(function (item, index) {
-      grid.appendChild(el('div', { id: ITEM_ANCHORS[item.title] || null, class: 'sd-card sd-card-hover p-6' }, [
+      var service = serviceForTitle(item.title);
+      grid.appendChild(el(service ? 'a' : 'div', {
+        id: service ? (service[3] || service[0]) : null,
+        href: service ? '#' + (service[3] || service[0]) : null,
+        class: 'sd-card sd-card-hover p-6'
+      }, [
         el('div', { class: 'flex items-start justify-between' }, [
           el('div', { class: 'inline-flex h-12 w-12 items-center justify-center rounded-icon bg-primarySoft text-primary', html: ui.icon(item.icon) }),
           el('span', { class: 'text-sm font-mono text-inkWeak', text: pad(index) })
@@ -130,12 +138,13 @@
   function renderCases() {
     var box = host('cases-section');
     if (!box) return;
+    var selected = currentService();
     var body = el('div', { class: 'sd-container' }, [ui.skeleton(4, 'sm:grid-cols-2 lg:grid-cols-4')]);
     box.appendChild(el('div', { class: 'sd-container pb-8' }, [
       el('div', { class: 'flex flex-wrap items-end justify-between gap-4' }, [
         ui.sectionHead('CASES', '相关案例', '', { bare: true }),
         el('a', {
-          href: '/cases.html?category=' + encodeURIComponent(SLUG),
+          href: '/cases.html?category=' + encodeURIComponent(SLUG) + (selected ? '&service=' + encodeURIComponent(selected) : ''),
           class: 'sd-btn-outline group shrink-0'
         }, [
           '查看全部',
@@ -145,7 +154,7 @@
     ]));
     box.appendChild(body);
 
-    api.get('/public/cases', { params: { category: SLUG, page: 1, size: 4 } })
+    api.get('/public/cases', { params: { category: SLUG, service: selected, page: 1, size: 10 } })
       .then(function (page) {
         var records = (page && page.records) || [];
         var grid = el('div', { class: 'grid gap-6 sm:grid-cols-2 lg:grid-cols-4' });
@@ -216,6 +225,7 @@
   /* ---------------- 入口 ---------------- */
   function boot() {
     window.Layout.mount({ active: SLUG });
+    window.addEventListener('hashchange', renderCases);
     window.Layout.ready().then(function (ok) {
       renderBanner();
       renderCases();

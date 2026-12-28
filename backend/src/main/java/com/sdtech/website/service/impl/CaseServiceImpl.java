@@ -47,11 +47,14 @@ public class CaseServiceImpl implements CaseService {
     }
 
     @Override
-    public PageVO<CaseVO> pagePublic(String category, long page, long size, String keyword) {
+    public PageVO<CaseVO> pagePublic(String category, long page, long size, String keyword, String service) {
         LambdaQueryWrapper<CaseProject> query = new LambdaQueryWrapper<>();
         query.eq(CaseProject::getStatus, 1);
         if (StringUtils.hasText(category)) {
             query.eq(CaseProject::getCategory, category.trim());
+        }
+        if (StringUtils.hasText(service)) {
+            query.eq(CaseProject::getServiceSlug, service.trim());
         }
         if (StringUtils.hasText(keyword)) {
             String escaped = ValidatorUtil.escapeLike(keyword);
@@ -135,6 +138,7 @@ public class CaseServiceImpl implements CaseService {
         CaseProject entity = new CaseProject();
         entity.setTitle(req.getTitle().trim());
         entity.setCategory(req.getCategory().trim());
+        entity.setServiceSlug(req.getServiceSlug() == null ? null : req.getServiceSlug().trim());
         entity.setCoverImage(req.getCoverImage());
         entity.setSummary(req.getSummary());
         entity.setTechOrMethod(req.getTechOrMethod());
@@ -156,6 +160,7 @@ public class CaseServiceImpl implements CaseService {
         ValidatorUtil.assertSafeText("标题", req.getTitle(), 128);
         entity.setTitle(req.getTitle().trim());
         entity.setCategory(req.getCategory().trim());
+        entity.setServiceSlug(req.getServiceSlug() == null ? null : req.getServiceSlug().trim());
         entity.setCoverImage(req.getCoverImage());
         entity.setSummary(req.getSummary());
         entity.setTechOrMethod(req.getTechOrMethod());
@@ -246,6 +251,7 @@ public class CaseServiceImpl implements CaseService {
         vo.setId(project.getId());
         vo.setTitle(project.getTitle());
         vo.setCategory(project.getCategory());
+        vo.setServiceSlug(project.getServiceSlug());
         vo.setCoverImage(project.getCoverImage());
         vo.setSummary(project.getSummary());
         vo.setTechOrMethod(project.getTechOrMethod());
@@ -359,6 +365,7 @@ public class CaseServiceImpl implements CaseService {
             vo.setId(project.getId());
             vo.setTitle(project.getTitle());
             vo.setCategory(project.getCategory());
+        vo.setServiceSlug(project.getServiceSlug());
             vo.setCoverImage(project.getCoverImage());
             vo.setSummary(project.getSummary());
             vo.setIsFeatured(project.getIsFeatured());

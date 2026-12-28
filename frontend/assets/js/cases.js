@@ -19,6 +19,7 @@
   var PAGE_SIZE = 9;
   var state = {
     category: '',
+    service: '',
     page: 1,
     pages: 1,
     total: 0,
@@ -29,6 +30,7 @@
   function readUrlState() {
     var params = new URLSearchParams(window.location.search || '');
     state.category = params.get('category') || '';
+    state.service = params.get('service') || '';
     var page = parseInt(params.get('page'), 10);
     state.page = (!isNaN(page) && page > 0) ? page : 1;
     return { caseId: params.get('case') };
@@ -37,6 +39,7 @@
   function syncUrl() {
     var params = new URLSearchParams();
     if (state.category) params.set('category', state.category);
+    if (state.service) params.set('service', state.service);
     if (state.page > 1) params.set('page', String(state.page));
     var query = params.toString();
     var url = window.location.pathname + (query ? '?' + query : '');
@@ -66,8 +69,9 @@
       class: 'sd-chip ' + (active ? 'sd-chip-on' : 'sd-chip-off'),
       text: label,
       onclick: function () {
-        if (state.category === code && code !== '') return;
+        if (state.category === code && code !== '' && !state.service) return;
         state.category = code;
+        state.service = '';
         state.page = 1;
         syncUrl();
         renderChips();
@@ -119,7 +123,7 @@
     gridBox.appendChild(gridWrap);
 
     api.get('/public/cases', {
-      params: { category: state.category || '', page: state.page, size: PAGE_SIZE }
+      params: { category: state.category || '', service: state.service || '', page: state.page, size: PAGE_SIZE }
     })
       .then(function (page) {
         var records = (page && page.records) || [];
@@ -176,9 +180,11 @@
   /* ---------------- 详情弹窗（左图 + 右信息） ---------------- */
   function infoBlock(title, text) {
     if (!text) return null;
+    var source = text.match(/https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/);
     return el('div', { class: 'mb-5 last:mb-0' }, [
       el('h4', { class: 'text-sm font-medium text-inkWeak mb-2', text: title }),
-      el('p', { class: 'text-[15px] text-inkDeep pre-wrap', text: text })
+      el('p', { class: 'text-[15px] text-inkDeep pre-wrap', text: source ? text.replace(source[0], '').trim() : text }),
+      source ? el('a', { href: source[0], target: '_blank', rel: 'noopener noreferrer', class: 'text-sm text-primary break-all', text: source[0] }) : null
     ]);
   }
 

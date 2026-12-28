@@ -24,6 +24,9 @@ public class CaseProject {
     /** 分类：web/design/video/office。 */
     private String category;
 
+    /** 细分业务标识。 */
+    private String serviceSlug;
+
     /** 封面图 URL。 */
     private String coverImage;
 
@@ -74,6 +77,15 @@ public class CaseProject {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+
+    public String getServiceSlug() {
+        return serviceSlug;
+    }
+
+    public void setServiceSlug(String serviceSlug) {
+        this.serviceSlug = serviceSlug;
     }
 
     public String getCategory() {

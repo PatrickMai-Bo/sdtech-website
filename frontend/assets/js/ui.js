@@ -448,6 +448,9 @@
   function shopCard(shop, opts) {
     var options = opts || {};
     var url = shop.linkUrl || '';
+    var qrUrl = shop.platform === 'wechat' && window.Layout
+      ? window.Layout.image('contact', 'wechat_qrcode', shop.qrcodeImage || '')
+      : shop.qrcodeImage;
     var clickable = !!url && url !== '#';
     var inner = el('div', { class: 'sd-card sd-card-hover flex items-center gap-4 p-5' }, [
       el('div', {
@@ -472,6 +475,14 @@
         href: url, target: '_blank', rel: 'noopener noreferrer', class: 'group block'
       }, [inner]);
     }
+    if (qrUrl) {
+        var qrButton = el('button', { type: 'button', class: 'block w-full text-left' }, [inner]);
+        qrButton.addEventListener('click', function () {
+        var image = img(qrUrl, shop.title || '微信二维码', 800, 800, 'w-full max-w-[420px] rounded-card object-cover');
+          modal({ title: shop.title || '微信二维码', bodyEl: image, size: window.innerWidth < 768 ? 'full' : 'default' });
+        });
+        return qrButton;
+      }
     return inner;
   }
 

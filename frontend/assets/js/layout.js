@@ -235,6 +235,7 @@
     var icp = txt('global', 'icp', '');
     var phone = txt('global', 'phone', '待补充');
     var wechat = txt('global', 'wechat_id', '待补充');
+    if (wechat === '待补充') wechat = '微信扫码咨询';
     var address = txt('global', 'address', '待补充');
 
     // 第一栏：公司简介 + logo
@@ -280,7 +281,7 @@
           var url = shop.linkUrl || '';
           if ((!url || url === '#') && !shop.qrcodeImage) return; // 不死链
           if (!url || url === '#') {
-            shopBox.appendChild(el('span', { class: 'inline-flex items-center gap-2 text-sm text-white/70' }, [
+              shopBox.appendChild(el('a', { href: '/contact.html', class: 'inline-flex items-center gap-2 text-sm text-white/70' }, [
               el('span', { class: 'text-white/40', html: ui.icon(shop.icon) }),
               el('span', { text: shop.title || '' })
             ]));

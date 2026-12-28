@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS case_project (
   id               BIGINT        NOT NULL AUTO_INCREMENT COMMENT '主键',
   title            VARCHAR(128)  NOT NULL                COMMENT '标题',
   category         VARCHAR(32)   NOT NULL                COMMENT '分类 web/design/video/office',
+  service_slug     VARCHAR(64) DEFAULT NULL COMMENT '细分业务标识',
   cover_image      VARCHAR(512)  DEFAULT NULL            COMMENT '封面图 URL',
   summary          VARCHAR(1000) DEFAULT NULL            COMMENT '项目简介',
   tech_or_method   VARCHAR(500)  DEFAULT NULL            COMMENT '技术/制作方式',

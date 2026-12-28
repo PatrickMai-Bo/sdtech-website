@@ -232,6 +232,19 @@
       { value: 'video', label: '视频剪辑' },
       { value: 'office', label: '办公定制' }
     ], detail.category || 'web');
+    var serviceSelect = common.select([{ value: '', label: '未指定细分服务' }], '');
+    function refreshServices(selected) {
+      serviceSelect.textContent = '';
+      serviceSelect.appendChild(el('option', { value: '', text: '未指定细分服务' }));
+      (window.SDServices || []).forEach(function (row) {
+        if (row[2] === categorySelect.value) {
+          serviceSelect.appendChild(el('option', { value: row[0], text: row[1] }));
+        }
+      });
+      serviceSelect.value = selected || '';
+    }
+    refreshServices(detail.serviceSlug);
+    categorySelect.addEventListener('change', function () { refreshServices(''); });
     var summaryInput = common.textarea({ value: detail.summary, placeholder: '项目简介' });
     var techInput = common.textarea({ value: detail.techOrMethod, placeholder: '技术 / 制作方式' });
     var resultInput = common.textarea({ value: detail.deliverResult, placeholder: '交付成果' });
@@ -319,6 +332,7 @@
     body.textContent = '';
     body.appendChild(common.field('案例标题', titleInput, { required: true }));
     body.appendChild(common.field('分类', categorySelect, { required: true }));
+    body.appendChild(common.field('细分服务', serviceSelect, { hint: '决定案例出现在哪个业务的相关案例中' }));
     body.appendChild(common.field('封面图', coverField.node, { hint: '也可在下方图集中点「设封面」自动填充' }));
     body.appendChild(common.field('项目简介', summaryInput));
     body.appendChild(common.field('技术 / 制作方式', techInput));
@@ -338,6 +352,7 @@
       var payload = {
         title: titleInput.value.trim(),
         category: categorySelect.value,
+          serviceSlug: serviceSelect.value,
         coverImage: cover || (coverImage ? coverImage.imageUrl : ''),
         summary: summaryInput.value,
         techOrMethod: techInput.value,

@@ -39,7 +39,8 @@
 
   /* ---------------- 微信区（二维码白边卡片 + 阴影） ---------------- */
   function renderWechatBox() {
-    var wechatId = window.Layout.txt('contact', 'wechat_id', window.Layout.txt('global', 'wechat_id', '待补充'));
+    var wechatId = window.Layout.txt('contact', 'wechat_id', window.Layout.txt('global', 'wechat_id', ''));
+    if (wechatId === '待补充') wechatId = '';
     var note = window.Layout.txt('contact', 'wechat_note', '');
     var qrcode = window.Layout.image('contact', 'wechat_qrcode', '');
 
@@ -74,12 +75,12 @@
       });
     });
 
-    var idRow = el('div', { class: 'flex items-center gap-2 flex-wrap' }, [
+    var idRow = wechatId ? el('div', { class: 'flex items-center gap-2 flex-wrap' }, [
       el('span', { class: 'text-sm text-inkWeak', text: '微信号' }),
       el('span', { class: 'text-[15px] font-medium text-ink select-all', text: wechatId }),
       copyBtn,
       copyTip
-    ]);
+    ]) : el('p', { class: 'text-sm text-inkMid', text: '扫码添加微信咨询' });
 
     return el('div', { class: 'sd-card p-6 md:p-8' }, [
       el('h2', { class: 'text-[18px] font-semibold text-ink', text: '微信咨询' }),

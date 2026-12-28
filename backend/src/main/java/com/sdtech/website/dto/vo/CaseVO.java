@@ -19,6 +19,9 @@ public class CaseVO implements Serializable {
     /** 分类。 */
     private String category;
 
+    /** 细分业务标识。 */
+    private String serviceSlug;
+
     /** 封面图。 */
     private String coverImage;
 
@@ -55,6 +58,15 @@ public class CaseVO implements Serializable {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+
+    public String getServiceSlug() {
+        return serviceSlug;
+    }
+
+    public void setServiceSlug(String serviceSlug) {
+        this.serviceSlug = serviceSlug;
     }
 
     public String getCategory() {
