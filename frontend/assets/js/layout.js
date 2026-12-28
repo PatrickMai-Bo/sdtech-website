@@ -268,9 +268,44 @@
     }
     var contactBox = el('div', { class: 'flex flex-col gap-3' }, [
       contactRow(ui.ICONS.phone, phone),
-      contactRow(ui.ICONS.wechat, wechat),
       contactRow(ui.ICONS.mapPin, address)
     ]);
+    var qrUrl = image('contact', 'wechat_qrcode', '');
+    if (qrUrl) {
+      var qrTrigger = el('button', {
+        type: 'button', class: 'sd-wechat-trigger', 'aria-expanded': 'false',
+        'aria-label': '微信扫码咨询，显示二维码'
+      }, [
+        el('span', { class: 'shrink-0 text-white/40', html: ui.ICONS.wechat }),
+        el('span', { text: '微信扫码咨询' })
+      ]);
+      var qrPanel = el('div', { class: 'sd-wechat-panel', 'aria-hidden': 'true' }, [
+        ui.img(qrUrl, '微信咨询二维码', 800, 800, 'sd-wechat-image'),
+        el('p', { text: '使用微信扫一扫添加咨询' })
+      ]);
+      var qrWrap = el('div', { class: 'sd-wechat-wrap' }, [qrTrigger, qrPanel]);
+      var pinned = false;
+      function setQrOpen(open) {
+        qrWrap.classList.toggle('is-open', open);
+        qrTrigger.setAttribute('aria-expanded', String(open));
+        qrPanel.setAttribute('aria-hidden', String(!open));
+      }
+      qrWrap.addEventListener('mouseenter', function () { setQrOpen(true); });
+      qrWrap.addEventListener('mouseleave', function () { if (!pinned) setQrOpen(false); });
+      qrTrigger.addEventListener('click', function () { pinned = !pinned; setQrOpen(pinned); });
+      qrWrap.addEventListener('focusout', function (event) {
+        if (!qrWrap.contains(event.relatedTarget)) { pinned = false; setQrOpen(false); }
+      });
+      document.addEventListener('click', function (event) {
+        if (!qrWrap.contains(event.target)) { pinned = false; setQrOpen(false); }
+      });
+      qrWrap.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') { pinned = false; setQrOpen(false); qrTrigger.focus(); }
+      });
+      contactBox.insertBefore(qrWrap, contactBox.lastChild);
+    } else {
+      contactBox.insertBefore(contactRow(ui.ICONS.wechat, wechat), contactBox.lastChild);
+    }
 
     // 第四栏：店铺快捷链接
     var shopBox = el('div', { class: 'flex flex-col gap-3' });
