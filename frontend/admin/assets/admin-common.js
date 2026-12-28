@@ -20,6 +20,7 @@
   /** 左侧导航结构（url 与 active key） */
   var NAV_ITEMS = [
     { key: 'dashboard', title: '概览', url: '/admin/index.html', icon: 'dashboard' },
+    { key: 'seo', title: 'SEO 优化建议', url: '/admin/seo.html', icon: 'chart' },
     { key: 'home', title: '首页内容', url: '/admin/home.html', icon: 'home' },
     { key: 'services', title: '业务管理', url: '/admin/services.html', icon: 'grid' },
     { key: 'cases', title: '案例管理', url: '/admin/cases.html', icon: 'layers' },

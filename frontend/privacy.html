@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>访问统计说明 · 顺德分布式科技艺术有限公司</title>
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <main class="sd-container py-14">
+    <a href="/" class="text-primary">返回首页</a>
+    <h1 class="mt-6 text-[24px] font-semibold text-ink">访问统计说明</h1>
+    <div class="mt-5 space-y-4 text-[15px] text-inkDeep">
+      <p>本网站使用第一方随机浏览器标识统计页面浏览量和访客数量，并记录访问页面、时间及最近访问 IP，用于网站运营和访问概况。在线人数按近5分钟活跃浏览器估算。</p>
+      <p>管理员可查看访问概况及最近 IP。IP 明细在最后访问后30天清理，日去重明细保留35天，汇总数据和随机标识摘要继续保存。浏览器标识保存在本机，可通过清除站点数据移除。</p>
+      <p>你可以在此关闭本浏览器的访问统计。关闭后不会继续发送统计请求，已保存的历史记录需联系网站管理员处理。</p>
+      <button id="optout" type="button" class="sd-btn-primary">关闭本浏览器统计</button>
+      <p id="state" role="status"></p>
+      <p>联系管理员 17688279425</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var button = document.getElementById('optout'), state = document.getElementById('state');
+      function show() {
+        var off = localStorage.getItem('sdtech-analytics-optout') === '1';
+        button.textContent = off ? '重新开启统计' : '关闭本浏览器统计';
+        state.textContent = off ? '当前已关闭访问统计。' : '当前已开启访问统计。';
+      }
+      try {
+        show();
+        button.addEventListener('click', function () {
+          if (localStorage.getItem('sdtech-analytics-optout') === '1') localStorage.removeItem('sdtech-analytics-optout');
+          else { localStorage.setItem('sdtech-analytics-optout','1'); localStorage.removeItem('sdtech-visitor-id'); }
+          show();
+        });
+      } catch (e) { button.disabled = true; state.textContent = '浏览器禁止本地存储，统计不会启用。'; }
+    })();
+  </script>
+</body>
+</html>

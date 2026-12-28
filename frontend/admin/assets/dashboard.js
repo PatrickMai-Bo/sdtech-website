@@ -40,6 +40,77 @@
     });
   }
 
+  function table(headers, rows) {
+    return el('div', { class: 'overflow-x-auto' }, [
+      el('table', { class: 'w-full text-sm text-left' }, [
+        el('thead', {}, [el('tr', { class: 'text-inkWeak' }, headers.map(function (h) {
+          return el('th', { class: 'py-2 pr-4 font-medium', text: h });
+        }))]),
+        el('tbody', {}, rows.length ? rows.map(function (row) {
+          return el('tr', { class: 'border-t border-line' }, row.map(function (v) {
+            return el('td', { class: 'py-2 pr-4 text-inkDeep', text: String(v == null ? '—' : v) });
+          }));
+        }) : [el('tr', {}, [el('td', { colspan: String(headers.length), class: 'py-3 text-inkWeak', text: '暂无数据' })])])
+      ])
+    ]);
+  }
+
+  function trafficPanel(box) {
+    var grid = el('div', { class: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-4' });
+    var nodes = [loadingText(), loadingText(), loadingText(), loadingText()];
+    ['累计访客','累计浏览量','今日访客','在线人数'].forEach(function (label, i) {
+      grid.appendChild(statCard(label, nodes[i], ['浏览器标识去重','公开页面访问次数','按自然日去重','近5分钟活跃浏览器'][i], 'chart'));
+    });
+    var info = el('p', { class: 'my-3 text-xs text-inkWeak', text: '统计从功能启用后开始。访客按浏览器标识估算。' });
+    var details = el('div', { class: 'mt-4 grid gap-4 lg:grid-cols-2' });
+    box.appendChild(el('section', { class: 'mb-8' }, [
+      el('h2', { class: 'mb-4 text-[18px] font-semibold text-ink', text: '网站访问概况' }), grid, info, details
+    ]));
+    function refresh() {
+      adminApi.get('/admin/traffic').then(function (data) {
+        [data.totalVisitors,data.totalViews,data.todayVisitors,data.online].forEach(function (v,i) {
+          var next = el('span', { text: Number(v || 0).toLocaleString('zh-CN') });
+          nodes[i].replaceWith(next); nodes[i] = next;
+        });
+        info.textContent = '统计起始 ' + (data.firstDay || '暂无访问') + '。在线人数每分钟刷新，IP 明细保留最近30天。';
+        details.textContent = '';
+        details.appendChild(el('div', { class: 'sd-card p-5' }, [
+          el('h3', { class: 'mb-3 font-semibold text-ink', text: '最近30天热门页面' }),
+          table(['页面','浏览量'], (data.pages || []).map(function (p) { return [p.path,p.views]; }))
+        ]));
+        details.appendChild(el('div', { class: 'sd-card p-5' }, [
+          el('h3', { class: 'mb-3 font-semibold text-ink', text: '最近访问 IP' }),
+          table(['IP 地址','最后访问','浏览器数'], (data.ips || []).map(function (p) { return [p.ip,p.lastSeen,p.browsers]; }))
+        ]));
+        details.appendChild(el('details', { class: 'sd-card p-5 lg:col-span-2' }, [
+          el('summary', { class: 'cursor-pointer font-semibold text-ink', text: '最近30天每日访问' }),
+          table(['日期','浏览量','访客'], (data.daily || []).slice().reverse().map(function (d) { return [d.day,d.views,d.visitors]; }))
+        ]));
+      }).catch(function () { info.textContent = '访问统计暂时无法加载，请稍后刷新。'; });
+    }
+    refresh();
+    setInterval(function () { if (!document.hidden) refresh(); }, 60000);
+  }
+
+  function seoPanel(box) {
+    var summary = el('p', {class:'mt-2 text-sm text-inkMid',text:'正在读取最近一次检测…'});
+    var list = el('div', {class:'mt-3'});
+    box.appendChild(el('section', {class:'sd-card mb-8 p-5'}, [
+      el('div', {class:'flex flex-wrap items-center justify-between gap-3'}, [
+        el('h2', {class:'text-[18px] font-semibold text-ink',text:'SEO 优化建议'}),
+        el('a', {href:'/admin/seo.html',class:'sd-btn-outline',text:'查看检测报告'})
+      ]), summary, list
+    ]));
+    adminApi.get('/admin/seo/latest').then(function (data) {
+      summary.textContent = data.status === 'complete' ? '最近检测 ' + data.finishedAt :
+        data.status === 'running' ? '检测进行中' : '暂无完成的检测报告';
+      var issues = data.report ? (data.report.issues || []).filter(function (x) { return x.priority === '高'; }) : [];
+      issues.slice(0,3).forEach(function (x) {
+        list.appendChild(el('p', {class:'mt-1 text-sm text-inkDeep',text:x.page + '  ' + x.advice}));
+      });
+    }).catch(function () { summary.textContent = 'SEO 报告暂时无法加载。'; });
+  }
+
   function render() {
     var box = common.mountShell('dashboard');
     box.textContent = '';
@@ -48,6 +119,9 @@
       el('h1', { class: 'text-[20px] font-semibold text-ink', text: '概览' }),
       el('p', { class: 'mt-1 text-sm text-inkMid', text: '站点数据总览与常用入口' })
     ]));
+
+    trafficPanel(box);
+    seoPanel(box);
 
     var grid = el('div', { class: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-4' });
 
@@ -68,6 +142,7 @@
       { title: '首页内容', desc: '编辑导航、横幅、优势、流程、FAQ 等全站文案', url: '/admin/home.html' },
       { title: '案例管理', desc: '新增或编辑案例项目与图集', url: '/admin/cases.html' },
       { title: '留言管理', desc: '查看客户留言并标记已读', url: '/admin/messages.html' }
+      ,{ title: 'SEO 优化建议', desc: '查看每周百度与 Google 技术检测报告', url: '/admin/seo.html' }
     ].forEach(function (item) {
       links.appendChild(el('a', {
         href: item.url,

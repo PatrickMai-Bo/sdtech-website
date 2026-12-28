@@ -349,7 +349,8 @@
       class: 'mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between'
     }, [
       el('p', { class: 'text-xs text-white/40', text: copyright || companyName }),
-      el('p', { class: 'text-xs text-white/40', text: icp })
+      el('p', { class: 'text-xs text-white/40', text: icp }),
+      el('a', { class: 'text-xs text-white/60', href: '/privacy.html', text: '访问统计说明' })
     ]);
 
     var inner = el('div', { class: 'sd-container py-14' }, [
