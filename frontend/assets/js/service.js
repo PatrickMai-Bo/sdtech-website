@@ -26,6 +26,16 @@
   }
 
   var SLUG = currentSlug();
+  var ITEM_ANCHORS = {
+    '旧官网改造': 'web-redesign',
+    '新官网设计': 'web-new',
+    '微信小程序开发': 'web-miniapp',
+    'Web 应用开发': 'web-app',
+    '海报设计': 'design-poster',
+    '产品图设计': 'design-product',
+    '宣传片剪辑': 'video-edit',
+    'PPT 定制': 'office-doc'
+  };
 
   function host(id) {
     var node = document.getElementById(id);
@@ -81,7 +91,7 @@
     if (!ok) { box.appendChild(ui.fallback(null, '细分服务')); return; }
     var grid = el('div', { class: 'grid gap-6 md:grid-cols-2' });
     (items || []).forEach(function (item, index) {
-      grid.appendChild(el('div', { class: 'sd-card sd-card-hover p-6' }, [
+      grid.appendChild(el('div', { id: ITEM_ANCHORS[item.title] || null, class: 'sd-card sd-card-hover p-6' }, [
         el('div', { class: 'flex items-start justify-between' }, [
           el('div', { class: 'inline-flex h-12 w-12 items-center justify-center rounded-icon bg-primarySoft text-primary', html: ui.icon(item.icon) }),
           el('span', { class: 'text-sm font-mono text-inkWeak', text: pad(index) })
@@ -94,6 +104,8 @@
       ui.sectionHead('SERVICES', '细分服务', ''),
       (items && items.length) ? grid : ui.empty(null, '敬请期待')
     ]));
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
   }
 
   /* ---------------- 4. 交付物说明 ---------------- */
