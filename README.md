@@ -49,7 +49,7 @@ docker compose up -d --build
 
 ~~~bash
 mkdir -p acme letsencrypt
-docker run --rm -v "$PWD/acme:/var/www/acme" -v "$PWD/letsencrypt:/etc/letsencrypt" certbot/certbot:latest certonly --webroot -w /var/www/acme -d patrickmai.cn --agree-tos --register-unsafely-without-email
+docker run --rm -v "$PWD/acme:/var/www/acme" -v "$PWD/letsencrypt:/etc/letsencrypt" certbot/certbot:latest certonly --webroot -w /var/www/acme -d patrickmai.cn -d www.patrickmai.cn --agree-tos --register-unsafely-without-email
 docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d nginx
 curl -I https://patrickmai.cn/
 ~~~
