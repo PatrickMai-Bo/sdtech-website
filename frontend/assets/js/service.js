@@ -39,13 +39,26 @@
   }
 
   /* ---------------- 1. Banner（炭黑底白字，形成节奏对比） ---------------- */
-  function renderBanner() {
+  function renderBanner(detail) {
     var box = host('banner-section');
     if (!box) return;
     var title = window.Layout.txt('banner', SLUG + '.title', '');
     var subtitle = window.Layout.txt('banner', SLUG + '.subtitle', '');
     if (title) document.title = title;
-    box.appendChild(ui.banner(title, subtitle, { dark: true, fallbackTitle: '业务详情' }));
+    if (!detail || !detail.coverImage) {
+      box.appendChild(ui.banner(title, subtitle, { dark: true, fallbackTitle: '业务详情' }));
+      return;
+    }
+    box.appendChild(el('div', { class: 'studio-banner' }, [
+      el('div', { class: 'sd-container studio-banner-inner' }, [
+        el('div', {}, [
+          el('p', { class: 'studio-kicker', text: 'SERVICE / STUDIO' }),
+          el('h1', { text: title || detail.name }),
+          el('p', { class: 'studio-banner-subtitle', text: subtitle || '' })
+        ]),
+        ui.img(detail.coverImage, '', 800, 600, 'studio-banner-image')
+      ])
+    ]));
   }
 
   /* ---------------- 2. 服务介绍段 ---------------- */
@@ -204,6 +217,7 @@
       }
       api.get('/public/services/' + encodeURIComponent(SLUG))
         .then(function (detail) {
+          renderBanner(detail);
           renderIntro(detail, true);
           renderItems(detail && detail.items, true);
           renderDeliverables(detail && detail.deliverables, true);

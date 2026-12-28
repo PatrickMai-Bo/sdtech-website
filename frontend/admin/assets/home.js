@@ -23,6 +23,7 @@
 
   /** 分组中文名（仅后台展示用） */
   var GROUP_LABEL = {
+    section: '栏目标题与按钮',
     global: '全站信息',
     nav: '顶部导航',
     hero: '首页主视觉',

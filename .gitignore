@@ -22,3 +22,8 @@ node_modules/
 Thumbs.db
 *.iml
 ssl/          # 证书私钥不进仓库
+letsencrypt/
+acme/
+*.key
+*.pem
+*.crt

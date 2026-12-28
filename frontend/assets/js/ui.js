@@ -264,6 +264,7 @@
    *     opts.center 居中变体；opts.bare 去掉自身下边距（由外层控制）。
    * ------------------------------------------------------------------ */
   function sectionHead(eyebrow, title, desc, opts) {
+    if (window.Layout) title = window.Layout.txt('section', eyebrow + '.title', title);
     var options = opts || {};
     var center = !!options.center;
     return el('div', {

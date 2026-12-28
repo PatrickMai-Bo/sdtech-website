@@ -1,0 +1,55 @@
+/* Shared editorial layout for the public website. */
+:root{--studio-ink:#19242c;--studio-muted:#596974;--studio-blue:#315b78;--studio-line:#dce3e7;--studio-paper:#f4f6f6}
+body{background:#fff;color:var(--studio-ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sd-container{width:min(100% - 48px,1320px);max-width:none;margin-inline:auto}
+.sd-header{background:rgba(255,255,255,.96)!important;border-color:var(--studio-line)!important}
+.sd-header nav a{font-size:14px;white-space:nowrap}
+.sd-header .sd-container{gap:20px}
+.studio-hero-wrap{padding:24px 24px 0;background:var(--studio-paper)}
+.studio-hero{max-width:1320px;margin:auto;display:grid;grid-template-columns: .92fr 1.08fr;min-height:490px;background:#fff;border:1px solid var(--studio-line);border-radius:20px;overflow:hidden}
+.studio-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(30px,5vw,76px)}
+.studio-kicker{font-size:11px;letter-spacing:.19em;font-weight:700;color:var(--studio-blue);display:flex;align-items:center;gap:10px;margin:0 0 24px}
+.studio-kicker:before{content:"";width:30px;height:2px;background:var(--studio-blue)}
+.studio-hero h1{font-size:clamp(32px,3.7vw,60px);font-weight:700;line-height:1.19;letter-spacing:-.055em;color:var(--studio-ink);overflow-wrap:anywhere}
+.studio-hero h2{font-size:clamp(17px,1.55vw,24px);font-weight:500;line-height:1.5;color:var(--studio-blue);margin-top:16px}
+.studio-hero-description{font-size:15px;line-height:1.85;color:var(--studio-muted);margin-top:18px;max-width:510px}
+.studio-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.studio-primary,.studio-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 23px;border-radius:8px;font-size:14px;font-weight:600;transition:background .18s,color .18s,border-color .18s}
+.studio-primary{background:var(--studio-ink);color:white;border:1px solid var(--studio-ink)}
+.studio-primary:hover{background:var(--studio-blue);border-color:var(--studio-blue)}
+.studio-secondary{border:1px solid var(--studio-line);color:var(--studio-ink)}
+.studio-secondary:hover{border-color:var(--studio-blue);color:var(--studio-blue)}
+.studio-hero-visual{position:relative;min-height:420px;overflow:hidden;background:#c4d0d7}
+.studio-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.studio-hero-visual:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(15,28,37,.46));pointer-events:none}
+.studio-hero-caption{position:absolute;z-index:1;bottom:24px;left:25px;display:flex;align-items:center;gap:10px;color:white;font-size:10px;font-weight:600;letter-spacing:.17em}
+.studio-caption-line{width:23px;height:1px;background:white}
+#services-section{background:var(--studio-paper);padding-top:68px;padding-bottom:78px}
+.studio-service-card{display:flex;flex-direction:column;background:white;border:1px solid var(--studio-line);border-radius:15px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+.studio-service-card:hover{transform:translateY(-3px);border-color:#a9bbc7;box-shadow:0 9px 24px #253f5012}
+.studio-service-media{position:relative;aspect-ratio:1.8;overflow:hidden;background:#d6dfe3}
+.studio-service-image{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.studio-service-card:hover .studio-service-image{transform:scale(1.035)}
+.studio-service-number{position:absolute;top:11px;left:11px;background:#ffffffdf;color:var(--studio-ink);border-radius:5px;padding:3px 8px;font:600 11px/1.6 ui-monospace,monospace}
+.studio-service-copy{display:flex;flex:1;flex-direction:column;padding:20px}
+.studio-service-copy h3{font-size:18px;font-weight:650}
+.studio-service-copy p{font-size:14px;line-height:1.7;color:var(--studio-muted);margin:8px 0 16px;flex:1}
+.studio-service-link{font-size:13px;font-weight:600;color:var(--studio-blue)}
+.studio-banner{background:var(--studio-paper);border-bottom:1px solid var(--studio-line);padding-block:24px}
+.studio-banner-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
+.studio-banner h1{font-size:clamp(30px,4vw,54px);font-weight:700}
+.studio-banner-subtitle{font-size:clamp(15px,1.5vw,20px);color:var(--studio-muted);margin-top:14px}
+.studio-banner-image{width:100%;aspect-ratio:2.5;object-fit:cover;border-radius:15px}
+@media(max-width:680px){.studio-banner-inner{grid-template-columns:1fr;gap:16px}}
+.sd-card{border-color:var(--studio-line)!important;border-radius:15px!important}
+.sd-card-hover{transition:transform .2s,border-color .2s,box-shadow .2s}
+.sd-card-hover:hover{border-color:#a9bbc7!important;box-shadow:0 8px 24px #253f5012}
+#featured-cases-section,#cases-section{background:#fff}
+#advantages-section,#faq-section{background:var(--studio-paper)!important}
+#featured-cases-section img,#cases-section img{aspect-ratio:1.55;object-fit:cover}
+main .sd-btn-primary,.sd-header .sd-btn-primary{background:var(--studio-ink)!important;border-color:var(--studio-ink)!important;color:#fff!important}
+main .sd-btn-primary:hover,.sd-header .sd-btn-primary:hover{background:var(--studio-blue)!important}
+@media(min-width:1024px){.sd-header nav{gap:0!important}.sd-header nav a{padding-inline:10px!important}}
+@media(max-width:900px){.studio-hero{grid-template-columns:1fr 1fr;min-height:390px}.studio-hero-copy{padding:28px}.studio-hero-visual{min-height:340px}}
+@media(max-width:680px){.sd-container{width:calc(100% - 32px)}.studio-hero-wrap{padding:12px 12px 0}.studio-hero{grid-template-columns:1fr;border-radius:15px;min-height:0}.studio-hero-copy{padding:28px 23px 30px}.studio-hero h1{font-size:34px}.studio-hero h2{font-size:18px}.studio-hero-visual{min-height:0;aspect-ratio:1.7}.studio-kicker{margin-bottom:15px}.studio-actions{margin-top:20px}.studio-hero-caption{bottom:13px;left:14px}#services-section{padding-block:44px}}
+@media(prefers-reduced-motion:reduce){.studio-service-card,.studio-service-image,.studio-primary,.studio-secondary{transition:none!important}}

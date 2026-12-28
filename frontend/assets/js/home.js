@@ -89,75 +89,44 @@
     var title = window.Layout.txt('hero', 'title', '');
     var subtitle = window.Layout.txt('hero', 'subtitle', '');
     var description = window.Layout.txt('hero', 'description', '');
-    var p1 = window.Layout.txt('hero', 'primary_button_text', '');
-    var p1Link = window.Layout.txt('hero', 'primary_button_link', '/cases.html');
-    var p2 = window.Layout.txt('hero', 'secondary_button_text', '');
-    var p2Link = window.Layout.txt('hero', 'secondary_button_link', '/contact.html');
-    var bg = window.Layout.image('hero', 'background_image', '');
-
-    if (!title && !subtitle && !description) {
-      box.appendChild(ui.fallback(null, '首页内容'));
-      return;
-    }
-
-    // 平台信任条（与店铺区同源，取自 shop-links zone=home）
-    var trustBar = el('div', { class: 'mt-10 flex flex-wrap items-center gap-2' });
-    api.get('/public/shop-links', { params: { zone: 'home' } })
-      .then(function (list) {
-        var items = (list || []).filter(function (shop) { return shop && (shop.title || shop.icon); });
-        items.slice(0, 4).forEach(function (shop) {
-          trustBar.appendChild(el('span', { class: 'sd-trust-tag' }, [
-            el('span', { class: 'text-inkWeak', html: ui.icon(shop.icon) }),
-            el('span', { text: shop.title || '' })
-          ]));
-        });
-      })
-      .catch(function () { /* 信任条为增强元素，失败时静默隐藏 */ });
-
-    var left = el('div', { class: 'max-w-[640px]' }, [
-      subtitle ? el('p', { class: 'sd-eyebrow-pill mb-5', text: subtitle }) : null,
-      el('h1', { class: 'text-4xl md:text-5xl font-semibold leading-tight text-ink', text: title }),
-      description ? el('p', { class: 'mt-5 max-w-xl text-lg text-inkMid pre-wrap', text: description }) : null,
-      el('div', { class: 'mt-8 flex flex-wrap gap-3' }, [
-        p1 ? el('a', { href: p1Link, class: 'sd-btn-primary group' }, [
-          p1,
-          el('span', { class: 'transition-transform duration-200 group-hover:translate-x-1', html: ui.ICONS.arrowRight })
-        ]) : null,
-        p2 ? el('a', { href: p2Link, class: 'sd-btn-outline' }, [p2]) : null
-      ]),
-      trustBar
+    if (!title) { box.appendChild(ui.fallback(null, '首页内容')); return; }
+    var visual = el('div', { class: 'studio-hero-visual' }, [
+      ui.img(window.Layout.image('hero', 'background_image', ''), '', 1200, 800, 'studio-hero-image'),
+      el('div', { class: 'studio-hero-caption' }, [
+        el('span', { class: 'studio-caption-line' }),
+        el('span', { text: window.Layout.txt('hero', 'image_caption', 'STUDIO / VISUAL SYSTEMS') })
+      ])
     ]);
-
-    var grid = el('div', {
-      class: 'relative sd-container grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16 lg:py-28'
-    }, [left, heroDecoration(bg)]);
-
-    box.appendChild(el('div', { class: 'relative overflow-hidden bg-gradient-to-b from-[#F7F9FC] to-white' }, [grid]));
+    var copy = el('div', { class: 'studio-hero-copy' }, [
+      el('p', { class: 'studio-kicker', text: window.Layout.txt('hero', 'eyebrow', 'SHUNDE · DIGITAL STUDIO') }),
+      el('h1', { text: title }),
+      subtitle ? el('h2', { text: subtitle }) : null,
+      description ? el('p', { class: 'studio-hero-description pre-wrap', text: description }) : null,
+      el('div', { class: 'studio-actions' }, [
+        el('a', { class: 'studio-primary', href: window.Layout.txt('hero', 'secondary_button_link', '/contact.html') },
+          [window.Layout.txt('hero', 'secondary_button_text', '立即咨询'), ' ↗']),
+        el('a', { class: 'studio-secondary', href: window.Layout.txt('hero', 'primary_button_link', '/cases.html') },
+          [window.Layout.txt('hero', 'primary_button_text', '查看案例'), ' →'])
+      ])
+    ]);
+    box.appendChild(el('div', { class: 'studio-hero-wrap' }, [
+      el('div', { class: 'studio-hero' }, [copy, visual])
+    ]));
   }
 
   /* ================================================================== *
    * 2. 八大业务卡片（编号 01-08，第一张深色 feature 卡）
    * ================================================================== */
-  function serviceCard(item, index, featured) {
-    var iconCls = featured ? 'bg-white/10 text-white' : 'bg-primarySoft text-primary';
-    var numCls = featured ? 'text-white/40' : 'text-inkWeak';
-    var titleCls = featured ? 'text-white' : 'text-ink';
-    var descCls = featured ? 'text-white/70' : 'text-inkMid';
-    var linkCls = featured ? 'text-white/80' : 'text-primary';
-    var shellCls = featured ? 'sd-feature-dark sd-card-hover' : 'sd-card sd-card-hover';
-    return el('a', {
-      href: item.targetUrl || '#',
-      class: shellCls + ' group flex h-full flex-col p-6'
-    }, [
-      el('div', { class: 'flex items-start justify-between' }, [
-        el('div', { class: 'flex h-12 w-12 items-center justify-center rounded-icon ' + iconCls, html: ui.icon(item.icon) }),
-        el('span', { class: 'text-sm font-mono ' + numCls, text: pad(index) })
+  function serviceCard(item, index) {
+    return el('a', { href: item.targetUrl || '/contact.html', class: 'studio-service-card' }, [
+      el('div', { class: 'studio-service-media' }, [
+        ui.img(item.coverImage, '', 800, 600, 'studio-service-image'),
+        el('span', { class: 'studio-service-number', text: pad(index) })
       ]),
-      el('h3', { class: 'mt-5 text-[17px] font-semibold ' + titleCls, text: item.name || '' }),
-      el('p', { class: 'mt-2 flex-1 text-sm leading-relaxed pre-wrap ' + descCls, text: item.summary || item.subtitle || '' }),
-      el('span', { class: 'mt-5 inline-flex items-center gap-1 text-sm ' + linkCls }, [
-        el('span', { text: '了解详情' }),
-        el('span', { class: 'transition-transform duration-200 group-hover:translate-x-1', html: ui.ICONS.arrowRight })
+      el('div', { class: 'studio-service-copy' }, [
+        el('h3', { text: item.name || '' }),
+        el('p', { text: item.summary || '' }),
+        el('span', { class: 'studio-service-link', text: window.Layout.txt('section', 'section.serviceAction', '了解服务 →') })
       ])
     ]);
   }

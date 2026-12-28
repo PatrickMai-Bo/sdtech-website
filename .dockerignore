@@ -4,7 +4,6 @@
 .env
 docs/
 sql/
-frontend/
 nginx/
 docker-compose.yml
 README.md
@@ -13,3 +12,8 @@ backend/target/
 **/target/
 **/node_modules/
 **/*.log
+letsencrypt/
+acme/
+ssl/
+**/*.key
+**/*.pem
