@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#dce7e3"/><stop offset="1" stop-color="#a7bcb5"/></linearGradient>
+    <linearGradient id="v" x2="1" y2="1"><stop stop-color="#d5ae85"/><stop offset="1" stop-color="#86614a"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="59" y="72" width="682" height="465" rx="18" fill="#203b35" opacity=".2"/>
+  <rect x="53" y="60" width="682" height="465" rx="16" fill="#faf8f3"/>
+  <path d="M53 102h682" stroke="#dedbd2"/>
+  <g fill="#899b91"><circle cx="75" cy="82" r="5"/><circle cx="91" cy="82" r="5"/><circle cx="107" cy="82" r="5"/></g>
+  <g font-family="Georgia,serif" fill="#284339">
+    <text x="81" y="139" font-size="21" letter-spacing="3">MORROW</text>
+    <text x="440" y="137" font-size="12" letter-spacing="2">SHOP     ABOUT     JOURNAL</text>
+    <text x="84" y="230" font-size="15" letter-spacing="3">OBJECTS / COLLECTION</text>
+    <text x="82" y="281" font-size="39">Everyday</text><text x="82" y="324" font-size="39">Objects</text>
+  </g>
+  <rect x="76" y="156" width="636" height="234" rx="5" fill="#e6dfd1"/>
+  <path d="M76 344h636v46H76z" fill="#d1c4ae"/>
+  <ellipse cx="563" cy="356" rx="110" ry="13" fill="#9e8973" opacity=".4"/>
+  <path d="M534 207q-4 24-21 47c-29 40-19 91 38 99 62 9 86-43 54-88q-24-31-27-58z" fill="url(#v)"/>
+  <ellipse cx="556" cy="208" rx="23" ry="6" fill="#735441"/>
+  <g font-family="Georgia,serif" fill="#284339">
+    <text x="84" y="222" font-size="14" letter-spacing="3">OBJECTS / COLLECTION</text>
+    <text x="82" y="275" font-size="39">Everyday</text><text x="82" y="318" font-size="39">Objects</text>
+  </g>
+  <rect x="84" y="339" width="105" height="27" rx="3" fill="#284339"/>
+  <text x="94" y="357" font-family="sans-serif" font-size="10" fill="#fff">EXPLORE</text>
+  <g fill="#d9d0c0"><rect x="76" y="407" width="200" height="88" rx="5"/><rect x="294" y="407" width="200" height="88" rx="5"/><rect x="512" y="407" width="200" height="88" rx="5"/></g>
+  <g fill="#9b7558"><ellipse cx="176" cy="452" rx="29" ry="32"/><rect x="365" y="427" width="58" height="52" rx="9"/><ellipse cx="612" cy="454" rx="45" ry="22"/></g>
+</svg>

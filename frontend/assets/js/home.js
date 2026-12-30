@@ -151,7 +151,7 @@
         var all = list || [];
         var cards = all.filter(function (item) { return PAGE_SLUGS.indexOf(item.slug) === -1; });
         if (!cards.length) cards = all;
-        var grid = el('div', { class: 'grid gap-6 sm:grid-cols-2 lg:grid-cols-4' });
+            var grid = el('div', { class: 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3' });
         cards.forEach(function (item, index) { grid.appendChild(serviceCard(item, index, index === 0)); });
         inner.removeChild(inner.lastChild);
         inner.appendChild(cards.length ? grid : ui.empty(null, '敬请期待'));
@@ -214,7 +214,7 @@
     box.appendChild(head);
     box.appendChild(body);
 
-    api.get('/public/cases/featured', { params: { limit: 4 } })
+    api.get('/public/cases/featured', { params: { limit: 6 } })
       .then(function (list) {
         var items = list || [];
         // 分类名映射（pill 文案）；取不到则不显示 pill
@@ -342,6 +342,11 @@
           ]));
         });
         ui.accordion(container);
+          inner.appendChild(el('p', { class: 'mt-5 text-sm text-inkMid' }, [
+            '其他服务细节欢迎',
+            el('a', { href: '/contact.html', class: 'text-primary', text: '直接联系我们沟通' }),
+            '。'
+          ]));
       })
       .catch(function (err) {
         console.warn('[sdtech] faqs 加载失败：', err && err.message);
